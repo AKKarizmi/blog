@@ -6,6 +6,14 @@ export interface Program {
   website_visible: boolean;
 }
 export interface ClassRecord {
+  category_id?: number | null;
+  category_title?: string | null;
+  category?: string;
+  level?: string;
+  section?: string;
+  delivery?: string;
+  expires_at?: string | null;
+  thumbnail?: string | null;
   id: number;
   name: string;
   description: string;
@@ -30,6 +38,7 @@ export interface StudentRecord {
   activated: boolean;
 }
 export interface TeacherRecord {
+  is_active?: boolean;
   id: number;
   user_id: number;
   name: string;
@@ -150,6 +159,11 @@ export interface NoticeRecord {
 
 // Connected workflow release: additive contracts shared across application roots.
 export interface EducationAccountRecord {
+  organizational_role?: string;
+  is_active?: boolean;
+  teacher_profile_id?: number | null;
+  teacher_access?: string;
+  assigned_class_count?: number;
   id: number;
   name: string;
   email: string;
@@ -219,4 +233,13 @@ export interface OutboundEmailRecord {
   attempts: number;
   created_at: string;
   sent_at: string | null;
+}
+
+export interface CategoryRecord {
+  id: number;
+  title: string;
+  description: string | null;
+  icon_text: string | null;
+  color: string;
+  course_count: number;
 }

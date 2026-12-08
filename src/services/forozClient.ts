@@ -132,11 +132,13 @@ export async function signIn(
   identifier: string,
   password: string,
   application: "lms" | "dashboard",
+  lmsRole?: "student" | "teacher" | "admin",
 ): Promise<SessionUser> {
   const response = await authPost("login", {
     identifier,
     password,
     application,
+    ...(lmsRole ? { lms_role: lmsRole } : {}),
   });
   if (!response.ok) throw new Error(await responseError(response));
   const data = await readSession(response);
@@ -212,7 +214,10 @@ export async function educationRequest<T>(
     anonymous,
   );
   if (!response.ok) throw new Error(await responseError(response));
-  return response.status === 204 ? (undefined as T) : readApiJson<T>(response);
+  const data = response.status === 204 ? (undefined as T) : await readApiJson<T>(response);
+  if (init.method && !["GET", "HEAD", "OPTIONS"].includes(init.method.toUpperCase()) && /^\/(classes|categories|programs|teachers|accounts)(?:\/|$)/.test(path))
+    window.dispatchEvent(new Event("foroz:education-changed"));
+  return data;
 }
 export async function downloadEducation(path: string) {
   const response = await fetchWithSession(`/api/backend/lms/v1${path}`);
