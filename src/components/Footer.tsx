@@ -50,15 +50,13 @@ export function Footer() {
       <div className="relative mx-auto max-w-7xl px-4 section-space sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div>
-            <div className="inline-flex rounded-xl bg-white px-4 py-3">
             <img
-              src="/assets/Logo-H.svg"
+              src="/assets/Logo-H-white.png"
               alt={blogPage.siteName}
-              width={508.8}
-              height={183.21}
-              className="h-12 w-auto"
+              width={4000}
+              height={2000}
+              className="h-[4.5rem] w-40 object-cover"
               loading="lazy" />
-            </div>
             
             <p className="mt-6 max-w-sm text-base leading-relaxed text-slate-300">
               {blogPage.footerDescription || footer.description}
