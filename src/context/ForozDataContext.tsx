@@ -418,7 +418,7 @@ const defaultData: ForozStaticData = {
     description:
     "Join the FOROZ community today. Whether you're a student seeking opportunities, a professional wanting to mentor, or a partner looking to collaborate, your impact starts here.",
     primaryLabel: 'Join FOROZ Today',
-    primaryHref: 'https://volunteer.foroz.me/',
+    primaryHref: '/volunteer_form/',
     secondaryLabel: 'Learn More',
     secondaryHref: '#about'
   },

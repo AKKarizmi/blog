@@ -14,9 +14,11 @@ test('registration links reject unsafe schemes and placeholders', () => {
   const { safeLink } = load('src/utils/links.ts', { URL });
   for (const url of [undefined, '', '#', 'javascript:alert(1)', 'data:text/html,test', '//evil.example', '/\\evil', 'https://bad.example/\nattack']) assert.equal(safeLink(url), undefined, url);
   assert.equal(safeLink('/programs'), '/programs');
+  assert.equal(safeLink('https://volunteer.foroz.me/forms/internship/?ref=home#contact'),
+    'https://forms.foroz.me/internship/?ref=home#contact');
   assert.equal(safeLink('#contact'), '/#contact');
   assert.equal(safeLink('https://example.org/event'), 'https://example.org/event');
-  assert.equal(safeLink('/volunteer_form/'), 'https://volunteer.foroz.me/');
+  assert.equal(safeLink('/volunteer_form/'), 'https://forms.foroz.me/volunteer/');
 });
 test('overlapping scroll locks restore original styles exactly once', () => {
   const style = { overflow: 'auto', paddingRight: '4px' };
